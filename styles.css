@@ -2850,3 +2850,33 @@ body.nav-drawer-open {
 .nav-drawer.is-open {
     transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.45s ease, visibility 0s;
 }
+
+/* ============================================
+   CREATORS CAROUSEL SIZE
+   Slightly smaller carousel (scaled from the bottom, so the gap under
+   "our creatorsss" grows). The viewport is widened by the same factor so the
+   boxes still bleed to both screen edges. Inner box design stays untouched.
+   ============================================ */
+:root {
+    --roster-scale: 0.88;
+}
+@media (max-width: 600px) {
+    :root { --roster-scale: 0.92; }
+}
+@media (max-width: 350px) {
+    :root { --roster-scale: 0.84; }
+}
+.roster-viewport {
+    transform: scale(var(--roster-scale));
+    transform-origin: center bottom;
+    width: calc(100% / var(--roster-scale)) !important;
+    margin-left: calc((100% - 100% / var(--roster-scale)) / 2);
+}
+
+/* Home carousel: these faces are never visible during the 85°→0° turn (checked frame by frame),
+   so don't render them: ~13% fewer GPU layers for 20 boxes. */
+#roster .box-back,
+#roster .box-bottom,
+#roster .box-right {
+    display: none;
+}

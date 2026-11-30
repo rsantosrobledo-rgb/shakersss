@@ -248,8 +248,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Pack boxes neatly & center
-    gsap.set(boxes, { marginRight: initialMargin });
+    // Pack boxes neatly & center.
+    // Layout keeps the FINAL spacing; the packed look is a translateX per box, so the spread
+    // animation only moves transforms (GPU) instead of re-laying out 20 boxes every frame.
+    const spreadMargin = isMobileScreen ? 4 : 28;
+    const packShift = initialMargin - spreadMargin; // per-box offset that recreates the packed layout
+    gsap.set(boxes, { marginRight: spreadMargin, x: (i) => i * packShift });
     gsap.set(roster, { x: rosterShift });
 
     function showArrows() {
@@ -586,16 +590,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const rootStyles = getComputedStyle(document.documentElement);
             const isMobile = window.innerWidth <= 600;
             const boxH = parseInt(rootStyles.getPropertyValue('--box-h')) || (isMobile ? 295 : 400);
-            const offset = isMobile ? 65 : 90;
+            const offset = isMobile ? 85 : 125; // was 65 / 90: carousel sits lower, away from the title
             return -(vh - boxH) / 2 + offset;
         },
         duration: 0.15,
         ease: 'power1.inOut',
     }, 0.35);
 
-    // Boxes spread apart smoothly with matching stagger
+    // Boxes spread apart smoothly with matching stagger (transform only, no layout)
     tl.to(boxes, {
-        marginRight: window.innerWidth <= 600 ? 4 : 28,
+        x: 0,
         duration: 0.15,
         ease: 'power1.inOut',
         stagger: { each: 0.002, from: 'center' },
