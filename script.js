@@ -552,12 +552,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const root = getComputedStyle(document.documentElement);
             const isMobile = window.innerWidth <= 600;
             const boxH = parseInt(root.getPropertyValue('--box-h')) || (isMobile ? 295 : 400);
-            // Under About the boxes fill roughly the bottom third of the screen (desktop design);
-            // on mobile only their tops peek
+            // Under About the boxes fill the bottom of the screen (~38% desktop, ~30% mobile)
             if (isMobile) {
-                return Math.round(boxH - 60);
+                return Math.max(0, Math.round(boxH - window.innerHeight * 0.30));
             }
-            return Math.max(0, Math.round(boxH - window.innerHeight * 0.30));
+            return Math.max(0, Math.round(boxH - window.innerHeight * 0.38));
         },
         duration: 0.05,
         ease: 'power2.out',
