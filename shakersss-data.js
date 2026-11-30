@@ -250,7 +250,7 @@ class ShakersssDataService {
     }
 
     // Downscale and compress images on canvas to guarantee small payloads (<250KB)
-    async _optimizeImage(fileOrBlob, isPng = false) {
+    async _optimizeImage(fileOrBlob, isPng = false, maxDim = 700) {
         if (!fileOrBlob || typeof window === 'undefined' || !window.Image) return fileOrBlob;
 
         return new Promise((resolve) => {
@@ -259,7 +259,6 @@ class ShakersssDataService {
 
             img.onload = () => {
                 URL.revokeObjectURL(objectUrl);
-                const maxDim = 700;
                 let width = img.width;
                 let height = img.height;
 
@@ -279,15 +278,17 @@ class ShakersssDataService {
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, width, height);
 
-                if (isPng) {
-                    canvas.toBlob((blob) => {
-                        resolve(blob || fileOrBlob);
-                    }, 'image/png');
-                } else {
-                    canvas.toBlob((blob) => {
-                        resolve(blob || fileOrBlob);
-                    }, 'image/jpeg', 0.82);
-                }
+                // WebP keeps transparency and is ~5-8x lighter than PNG.
+                // Browsers that can't encode WebP (Safari) return a PNG blob: then fall back to PNG/JPEG.
+                canvas.toBlob((webpBlob) => {
+                    if (webpBlob && webpBlob.type === 'image/webp') {
+                        resolve(webpBlob);
+                    } else if (isPng) {
+                        canvas.toBlob((blob) => resolve(blob || fileOrBlob), 'image/png');
+                    } else {
+                        canvas.toBlob((blob) => resolve(blob || fileOrBlob), 'image/jpeg', 0.82);
+                    }
+                }, 'image/webp', isPng ? 0.88 : 0.82);
             };
 
             img.onerror = () => {
@@ -299,19 +300,27 @@ class ShakersssDataService {
         });
     }
 
-    // --- Image Upload: Supabase Storage + FileReader Base64 Fallback ---
-    async uploadImage(file, folder = 'creators') {
+    // --- Image Upload: Supabase Storage (WebP) ---
+    // With Supabase configured, images ALWAYS go to Storage and only their URL is stored in the table.
+    // Base64 is used only in offline/local mode (no Supabase client), never as a silent fallback:
+    // base64 in the table made every page load download hundreds of KB.
+    // options.optimize=false skips re-encoding when the caller already optimized the image.
+    // options.maxDim sets the longest side of the optimized image (default 700px).
+    async uploadImage(file, folder = 'creators', options = {}) {
         if (!file) throw new Error('No se ha proporcionado ningún archivo');
+        const { optimize = true, maxDim = 700 } = options;
 
-        const isPng = folder === 'creators_png' || (file.type && file.type.includes('png'));
+        const isPng = folder === 'creators_png' || folder === 'box_textures' || (file.type && file.type.includes('png'));
         let processedFile = file;
 
-        // Auto-optimize image size
-        try {
-            const optimizedBlob = await this._optimizeImage(file, isPng);
-            if (optimizedBlob) {
-                const name = file.name || (isPng ? 'cutout.png' : 'image.jpg');
-                processedFile = new File([optimizedBlob], name, { type: isPng ? 'image/png' : 'image/jpeg' });
+        // Auto-optimize image size (WebP)
+        if (optimize) try {
+            const optimizedBlob = await this._optimizeImage(file, isPng, maxDim);
+            if (optimizedBlob && optimizedBlob !== file) {
+                const type = optimizedBlob.type || (isPng ? 'image/png' : 'image/jpeg');
+                const ext = type === 'image/webp' ? 'webp' : (type === 'image/png' ? 'png' : 'jpg');
+                const base = (file.name || (isPng ? 'cutout' : 'image')).replace(/\.[a-z0-9]+$/i, '');
+                processedFile = new File([optimizedBlob], `${base}.${ext}`, { type });
             }
         } catch (e) {
             console.warn('[ShakersssData] Image optimization notice:', e);
@@ -326,8 +335,9 @@ class ShakersssDataService {
                 const { data, error } = await this.supabaseClient.storage
                     .from('shakersss-media')
                     .upload(filePath, processedFile, {
-                        cacheControl: '3600',
-                        upsert: true
+                        cacheControl: '31536000', // unique timestamped names → safe to cache 1 year
+                        contentType: processedFile.type || undefined,
+                        upsert: false // names are unique; the public role may only insert, never overwrite
                     });
 
                 if (!error && data) {
@@ -343,15 +353,15 @@ class ShakersssDataService {
                             message: 'Imagen subida a Supabase Storage con éxito.'
                         };
                     }
-                } else {
-                    console.warn('[ShakersssData] Supabase Storage error, usando fallback Base64:', error);
                 }
+                throw (error || new Error('Supabase Storage no devolvió URL pública'));
             } catch (storageErr) {
-                console.warn('[ShakersssData] Excepción en Supabase Storage, usando fallback Base64:', storageErr);
+                console.error('[ShakersssData] Error subiendo a Supabase Storage:', storageErr);
+                throw new Error(`No se pudo subir la imagen a Supabase Storage: ${storageErr && storageErr.message ? storageErr.message : storageErr}`);
             }
         }
 
-        // 2. Fallback to Local Base64 FileReader (using the optimized file!)
+        // 2. Offline/local mode only (no Supabase client): keep the optimized image as Base64
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -398,7 +408,7 @@ class ShakersssDataService {
 
         // Auto-resolve high quality transparent cutout
         const nameKey = cleanName.toLowerCase().trim();
-        if (!pngVal || (!pngVal.includes('cutout') && !pngVal.startsWith('data:image/png'))) {
+        if (!pngVal || (!pngVal.includes('cutout') && !pngVal.startsWith('data:image/png') && !pngVal.startsWith('http'))) {
             if (KNOWN_CUTOUTS[nameKey]) {
                 pngVal = KNOWN_CUTOUTS[nameKey];
             } else {

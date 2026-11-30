@@ -323,6 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 statusPill.classList.add('is-error');
                 statusPill.textContent = 'Error al subir imagen';
                 console.error('File upload error:', err);
+                showToast(err && err.message ? err.message : 'Error al subir imagen');
             }
         }
     }
@@ -740,8 +741,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 let optimizedPhoto = item.file;
                 try {
                     const optBlob = await window.shakersssData._optimizeImage(item.file, false);
-                    if (optBlob) {
-                        optimizedPhoto = new File([optBlob], item.file.name || 'photo.jpg', { type: 'image/jpeg' });
+                    if (optBlob && optBlob !== item.file) {
+                        const t = optBlob.type || 'image/jpeg';
+                        const base = (item.file.name || 'photo').replace(/\.[a-z0-9]+$/i, '');
+                        optimizedPhoto = new File([optBlob], `${base}.${t === 'image/webp' ? 'webp' : t === 'image/png' ? 'png' : 'jpg'}`, { type: t });
                     }
                 } catch (optErr) {
                     console.warn('[MassUpload] Image pre-optimize warning:', optErr);
@@ -754,25 +757,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateQueueItemUI(item);
 
                 try {
-                    const photoRes = await window.shakersssData.uploadImage(optimizedPhoto, 'creators');
+                    const photoRes = await window.shakersssData.uploadImage(optimizedPhoto, 'creators', {
+                        optimize: optimizedPhoto === item.file // already optimized above
+                    });
                     item.photoUrl = photoRes.url;
                 } catch (photoErr) {
+                    // No base64 fallback: it would put hundreds of KB back in the table. Mark it and move on.
                     console.error('[MassUpload] Error subiendo foto:', photoErr);
-                    // Safe fallback: try base64 reader directly so no creator is lost
-                    try {
-                        const fallbackUrl = await new Promise((res, rej) => {
-                            const r = new FileReader();
-                            r.onload = e => res(e.target.result);
-                            r.onerror = rej;
-                            r.readAsDataURL(optimizedPhoto);
-                        });
-                        item.photoUrl = fallbackUrl;
-                    } catch (fbErr) {
-                        item.status = 'error';
-                        item.statusText = 'Error en foto';
-                        updateQueueItemUI(item);
-                        continue;
-                    }
+                    item.status = 'error';
+                    item.statusText = 'Error subiendo foto (reintenta)';
+                    updateQueueItemUI(item);
+                    continue;
                 }
 
                 // 3. Automated IA cutout background removal (Requirement 3)
@@ -785,9 +780,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 try {
                     const cutoutBlob = await removeImageBackground(optimizedPhoto);
                     if (cutoutBlob) {
-                        const optCutout = await window.shakersssData._optimizeImage(cutoutBlob, true);
                         const cleanSlug = item.cleanName.toLowerCase().replace(/[^a-z0-9]/g, '_');
-                        const cutoutFile = new File([optCutout || cutoutBlob], `${cleanSlug}_cutout_${Date.now()}.png`, { type: 'image/png' });
+                        const cutoutFile = new File([cutoutBlob], `${cleanSlug}_cutout_${Date.now()}.png`, { type: cutoutBlob.type || 'image/png' });
                         const pngRes = await window.shakersssData.uploadImage(cutoutFile, 'creators_png');
                         pngUrl = pngRes.url;
                     }
@@ -1176,7 +1170,18 @@ document.addEventListener('DOMContentLoaded', () => {
                         backgroundColor: null,
                         logging: false,
                     });
-                    updated.boxTexture = canvas.toDataURL('image/png', 0.92);
+                    // Upload the texture as WebP to Storage and keep only its URL (a base64 PNG here weighed ~500 KB per creator)
+                    const texBlob = await new Promise((res) => canvas.toBlob(res, 'image/webp', 0.88));
+                    if (texBlob) {
+                        const slug = (updated.name || 'creator').toLowerCase().replace(/[^a-z0-9]/g, '_');
+                        const texFile = new File([texBlob], `${slug}_box.${texBlob.type === 'image/webp' ? 'webp' : 'png'}`, { type: texBlob.type });
+                        // Already 640x800 WebP from the canvas: re-encode only if the browser fell back to PNG (Safari)
+                        const texRes = await window.shakersssData.uploadImage(texFile, 'box_textures', {
+                            optimize: texBlob.type !== 'image/webp',
+                            maxDim: 800
+                        });
+                        updated.boxTexture = texRes.url;
+                    }
                 }
             } catch (texErr) {
                 console.warn('[Texture capture failed]', texErr);
