@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateHeroVideoSource() {
         if (!heroVideo) return;
         const isMobile = window.innerWidth <= 600;
-        const desiredSrc = isMobile ? 'bg_video_movil.webm' : 'bg_video.webm';
+        const desiredSrc = isMobile ? 'bg_video_movil.webm' : 'bg_video_1080.webm';
         const currentSrc = heroVideo.currentSrc || heroVideo.src || '';
         if (!currentSrc.includes(desiredSrc)) {
             heroVideo.src = desiredSrc;

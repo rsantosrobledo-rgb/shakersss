@@ -833,7 +833,7 @@ class ShakersssDataService {
                     if (spineNameEl) spineNameEl.textContent = 'SHAKERSSS';
                     const cutoutImg = boxEl.querySelector('.box-front-cutout-img');
                     if (cutoutImg) {
-                        cutoutImg.src = 'shakersss_logo.png';
+                        cutoutImg.src = 'shakersss_logo.webp';
                         cutoutImg.classList.add('is-fallback-photo');
                     }
                 });

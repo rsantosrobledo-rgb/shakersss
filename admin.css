@@ -1929,7 +1929,7 @@ body.admin-body {
     background-color: var(--mini-box-color, #E63946);
     background-image: 
         radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.20) 0%, transparent 68%),
-        url('cardboard_texture.png');
+        url('cardboard_texture.webp');
     background-size: 100% 100%, 128px 128px;
     background-blend-mode: overlay, multiply;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);

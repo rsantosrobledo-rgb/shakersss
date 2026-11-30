@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateContactVideoSource() {
         if (!contactBgVideo) return;
         const isMobile = window.innerWidth <= 600;
-        const desiredSrc = isMobile ? 'bg_video_movil.webm' : 'bg_video.webm';
+        const desiredSrc = isMobile ? 'bg_video_movil.webm' : 'bg_video_1080.webm';
         const currentSrc = contactBgVideo.currentSrc || contactBgVideo.src || '';
         if (!currentSrc.includes(desiredSrc)) {
             contactBgVideo.src = desiredSrc;

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=about_boxes_v2">
+    <link rel="stylesheet" href="styles.css?v=perf_v1">
     <link rel="icon" type="image/x-icon" href="shakersss_favicon.ico">
     <script>
         if ('scrollRestoration' in history) {
@@ -27,7 +27,7 @@
             <span></span>
         </button>
         <a href="/" class="header-logo" id="header-logo">
-            <img src="shakersss_logo.png" alt="Shakersss — Let's shake the world!">
+            <img src="shakersss_logo.webp" alt="Shakersss — Let's shake the world!">
         </a>
     </header>
 
@@ -35,7 +35,7 @@
     <div class="nav-drawer-overlay" id="nav-drawer-overlay" aria-hidden="true"></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú principal">
         <div class="nav-drawer-header">
-            <img src="shakersss_logo.png" alt="SHAKERSSS" class="nav-drawer-logo">
+            <img src="shakersss_logo.webp" alt="SHAKERSSS" class="nav-drawer-logo">
             <button class="nav-close-btn" id="nav-close-btn" aria-label="Cerrar menú">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -82,10 +82,8 @@
     <main class="main-experience" id="main-experience">
 
         <!-- Stage Background Video (Hero, About Us & Our Creators) -->
-        <video class="hero-video" id="hero-video" autoplay muted loop playsinline>
-            <source media="(max-width: 600px)" src="bg_video_movil.webm" type="video/webm">
-            <source src="bg_video.webm" type="video/webm">
-        </video>
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto"></video>
+        <script>(function(v){var m=matchMedia('(max-width: 600px)').matches;v.poster=m?'bg_poster_movil.webp':'bg_poster.webp';v.src=m?'bg_video_movil.webm':'bg_video_1080.webm';})(document.currentScript.previousElementSibling);</script>
 
         <section class="hero" id="hero">
             <!-- Headline -->
@@ -197,7 +195,7 @@
                                         <span class="box-name box-front-creator-name">Luna</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Luna" loading="eager">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Luna" loading="eager">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -207,7 +205,7 @@
                                         <span class="badge-val">+1.8M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="eager">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="eager">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Luna</span></div>
@@ -228,7 +226,7 @@
                                         <span class="box-name box-front-creator-name">Marco</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Marco" loading="eager">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Marco" loading="eager">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -238,7 +236,7 @@
                                         <span class="badge-val">+920K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="eager">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="eager">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Marco</span></div>
@@ -259,7 +257,7 @@
                                         <span class="box-name box-front-creator-name">Valentina</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Valentina" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Valentina" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -269,7 +267,7 @@
                                         <span class="badge-val">+1.4M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Valentina</span></div>
@@ -290,7 +288,7 @@
                                         <span class="box-name box-front-creator-name">Diego</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Diego" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Diego" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -300,7 +298,7 @@
                                         <span class="badge-val">+2.2M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Diego</span></div>
@@ -321,7 +319,7 @@
                                         <span class="box-name box-front-creator-name">Sofía</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80" alt="Sofía" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Sofía" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -331,7 +329,7 @@
                                         <span class="badge-val">+1.1M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Sofía</span></div>
@@ -352,7 +350,7 @@
                                         <span class="box-name box-front-creator-name">Mateo</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80" alt="Mateo" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Mateo" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -362,7 +360,7 @@
                                         <span class="badge-val">+850K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Mateo</span></div>
@@ -383,7 +381,7 @@
                                         <span class="box-name box-front-creator-name">Carla</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Carla" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Carla" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -393,7 +391,7 @@
                                         <span class="badge-val">+1.3M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Carla</span></div>
@@ -414,7 +412,7 @@
                                         <span class="box-name box-front-creator-name">Pablo</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80" alt="Pablo" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Pablo" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -424,7 +422,7 @@
                                         <span class="badge-val">+2.5M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Pablo</span></div>
@@ -445,7 +443,7 @@
                                         <span class="box-name box-front-creator-name">Daniela</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" alt="Daniela" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Daniela" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -455,7 +453,7 @@
                                         <span class="badge-val">+980K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Daniela</span></div>
@@ -476,7 +474,7 @@
                                         <span class="box-name box-front-creator-name">Nico</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" alt="Nico" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Nico" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -486,7 +484,7 @@
                                         <span class="badge-val">+720K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Nico</span></div>
@@ -507,7 +505,7 @@
                                         <span class="box-name box-front-creator-name">Adrián</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="Adrián" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Adrián" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -517,7 +515,7 @@
                                         <span class="badge-val">+640K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Adrián</span></div>
@@ -538,7 +536,7 @@
                                         <span class="box-name box-front-creator-name">Claudia</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" alt="Claudia" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Claudia" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -548,7 +546,7 @@
                                         <span class="badge-val">+1.9M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Claudia</span></div>
@@ -569,7 +567,7 @@
                                         <span class="box-name box-front-creator-name">Tomás</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80" alt="Tomás" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Tomás" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -579,7 +577,7 @@
                                         <span class="badge-val">+1.1M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Tomás</span></div>
@@ -600,7 +598,7 @@
                                         <span class="box-name box-front-creator-name">Lucía</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80" alt="Lucía" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Lucía" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -610,7 +608,7 @@
                                         <span class="badge-val">+580K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Lucía</span></div>
@@ -631,7 +629,7 @@
                                         <span class="box-name box-front-creator-name">Hugo</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=800&q=80" alt="Hugo" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Hugo" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -641,7 +639,7 @@
                                         <span class="badge-val">+1.6M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Hugo</span></div>
@@ -662,7 +660,7 @@
                                         <span class="box-name box-front-creator-name">Elena</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80" alt="Elena" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Elena" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -672,7 +670,7 @@
                                         <span class="badge-val">+890K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Elena</span></div>
@@ -693,7 +691,7 @@
                                         <span class="box-name box-front-creator-name">Álex</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80" alt="Álex" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Álex" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -703,7 +701,7 @@
                                         <span class="badge-val">+710K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Álex</span></div>
@@ -724,7 +722,7 @@
                                         <span class="box-name box-front-creator-name">Marta</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=800&q=80" alt="Marta" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Marta" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -734,7 +732,7 @@
                                         <span class="badge-val">+620K Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Marta</span></div>
@@ -755,7 +753,7 @@
                                         <span class="box-name box-front-creator-name">Iván</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=800&q=80" alt="Iván" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Iván" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -765,7 +763,7 @@
                                         <span class="badge-val">+1.5M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Iván</span></div>
@@ -786,7 +784,7 @@
                                         <span class="box-name box-front-creator-name">Paula</span>
                                     </div>
                                     <div class="box-front-cutout-wrap">
-                                        <img class="box-front-cutout-img is-fallback-photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Paula" loading="lazy">
+                                        <img class="box-front-cutout-img is-fallback-photo" alt="Paula" loading="lazy">
                                     </div>
                                     <div class="box-front-badge box-front-badge-left">
                                         <span class="badge-label">Especializado en</span>
@@ -796,7 +794,7 @@
                                         <span class="badge-val">+1.05M Seguidores</span>
                                         <span class="badge-label">seguidores</span>
                                     </div>
-                                    <img class="box-front-overlay" src="plantilla_box.png" alt="SHAKERSSS Cereal Box" loading="lazy">
+                                    <img class="box-front-overlay" src="plantilla_box.webp" alt="SHAKERSSS Cereal Box" loading="lazy">
                                 </div>
                                 <div class="box-face box-right"></div>
                                 <div class="box-face box-left"><span class="spine-brand">SHAKERSSS</span><span class="spine-name">Paula</span></div>
@@ -882,7 +880,7 @@
             <!-- Footer Bottom Bar -->
             <div class="footer-bottom-bar footer-reveal">
                 <div class="bottom-brand">
-                    <img src="shakersss_logo.png" alt="SHAKERSSS" class="footer-logo">
+                    <img src="shakersss_logo.webp" alt="SHAKERSSS" class="footer-logo">
                     <span class="brand-tagline">Made for creators around music, culture and entertainment.</span>
                 </div>
 
@@ -916,7 +914,7 @@
     <script src="nav-menu.js"></script>
     <!-- Supabase Client & Dynamic Data Service -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="shakersss-data.js?v=admin_v1"></script>
-    <script src="script.js?v=fluid_boxes_v4"></script>
+    <script src="shakersss-data.js?v=perf_v1"></script>
+    <script src="script.js?v=perf_v1"></script>
 </body>
 </html>

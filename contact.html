@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=contact_v16">
+    <link rel="stylesheet" href="styles.css?v=perf_v1">
     <link rel="stylesheet" href="contact.css?v=contact_layout_v2">
     <link rel="icon" type="image/x-icon" href="shakersss_favicon.ico">
 </head>
@@ -22,7 +22,7 @@
             <span></span>
         </button>
         <a href="index.html" class="header-logo" id="header-logo">
-            <img src="shakersss_logo.png" alt="Shakersss — Let's shake the world!">
+            <img src="shakersss_logo.webp" alt="Shakersss — Let's shake the world!">
         </a>
     </header>
 
@@ -30,7 +30,7 @@
     <div class="nav-drawer-overlay" id="nav-drawer-overlay" aria-hidden="true"></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú principal">
         <div class="nav-drawer-header">
-            <img src="shakersss_logo.png" alt="SHAKERSSS" class="nav-drawer-logo">
+            <img src="shakersss_logo.webp" alt="SHAKERSSS" class="nav-drawer-logo">
             <button class="nav-close-btn" id="nav-close-btn" aria-label="Cerrar menú">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -68,10 +68,8 @@
     </aside>
 
     <!-- Background Video & Dark Gradient Tint -->
-    <video class="contact-bg-video" autoplay muted loop playsinline>
-        <source media="(max-width: 600px)" src="bg_video_movil.webm" type="video/webm">
-        <source src="bg_video.webm" type="video/webm">
-    </video>
+    <video class="contact-bg-video" autoplay muted loop playsinline preload="auto"></video>
+    <script>(function(v){var m=matchMedia('(max-width: 600px)').matches;v.poster=m?'bg_poster_movil.webp':'bg_poster.webp';v.src=m?'bg_video_movil.webm':'bg_video_1080.webm';})(document.currentScript.previousElementSibling);</script>
     <div class="contact-bg-overlay"></div>
 
     <!-- ========== MAIN CONTACT CONTAINER ========== -->
@@ -236,6 +234,6 @@
     <!-- GSAP & Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
     <script src="nav-menu.js"></script>
-    <script src="contact-script.js?v=contact_v1"></script>
+    <script src="contact-script.js?v=perf_v1"></script>
 </body>
 </html>

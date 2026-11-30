@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateRosterVideoSource() {
         if (!rosterBgVideo) return;
         const isMobile = window.innerWidth <= 600;
-        const desiredSrc = isMobile ? 'bg_video_movil.webm' : 'bg_video.webm';
+        const desiredSrc = isMobile ? 'bg_video_movil.webm' : 'bg_video_1080.webm';
         const currentSrc = rosterBgVideo.currentSrc || rosterBgVideo.src || '';
         if (!currentSrc.includes(desiredSrc)) {
             rosterBgVideo.src = desiredSrc;
