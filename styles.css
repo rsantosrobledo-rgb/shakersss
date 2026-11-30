@@ -2880,3 +2880,192 @@ body.nav-drawer-open {
 #roster .box-right {
     display: none;
 }
+
+/* ============================================
+   ABOUT USSS — centered refresh
+   Short centered copy, services pills, tagline badge, "Talent Facts" strip
+   with figures from the brand manual, and a real "keep shaking" button.
+   (!important only where the old mobile block forces values)
+   ============================================ */
+.about-container {
+    padding-top: clamp(84px, 11vh, 110px);
+}
+
+.about-eyebrow {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--color-topo, #483C32);
+    color: #F6E7C8;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.about-headline {
+    font-size: clamp(3.2rem, 5.6vw, 5.4rem) !important;
+    margin: 0 0 16px 0 !important;
+}
+
+.about-bio-wrap {
+    max-width: 820px !important;
+}
+
+.about-bio-body {
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    letter-spacing: -0.005em !important;
+    text-wrap: balance;
+    max-width: 62ch;
+    margin: 0 auto !important;
+}
+
+.about-pills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+}
+
+.about-pills li {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-topo, #483C32);
+    border: 2px solid var(--color-topo, #483C32);
+    border-radius: 999px;
+    padding: 5px 14px;
+}
+
+.about-tagline {
+    display: inline-block !important;
+    font-size: clamp(1rem, 1.3vw, 1.2rem) !important;
+    font-weight: 800 !important;
+    background: #9AD6AC;
+    color: #2c4a36 !important;
+    padding: 6px 14px;
+    border-radius: 10px;
+    margin: 16px 0 0 !important;
+    white-space: nowrap;
+}
+
+/* "Talent Facts": nutrition-label look, same visual language as the boxes */
+.about-facts {
+    width: min(640px, 100%);
+    margin: 22px auto 0;
+    background: #fff;
+    color: #111;
+    border: 2px solid #111;
+    font-family: Helvetica, Arial, sans-serif;
+    text-align: left;
+}
+
+.about-facts-title {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    padding: 4px 12px;
+    border-bottom: 6px solid #111;
+}
+
+.about-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+}
+
+.about-facts-grid > div {
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid #111;
+}
+
+.about-facts-grid > div:last-child {
+    border-right: 0;
+}
+
+.about-facts-grid dt {
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.about-facts-grid dd {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+/* "Keep shaking": a real button look */
+.keep-shaking-cta {
+    flex-direction: row !important;
+    gap: 6px !important;
+    margin-top: clamp(18px, 3vh, 28px) !important;
+    padding: 8px 18px;
+    border: 2px solid var(--color-topo, #483C32);
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.keep-shaking-cta:hover {
+    background: var(--color-topo, #483C32);
+}
+
+.keep-shaking-cta:hover .keep-shaking-text,
+.keep-shaking-cta:hover .keep-shaking-arrow {
+    color: #F6E7C8 !important;
+}
+
+.keep-shaking-text {
+    font-size: 0.92rem !important;
+    letter-spacing: 0.08em !important;
+    opacity: 1 !important;
+    color: var(--color-topo, #483C32) !important;
+}
+
+.keep-shaking-arrow {
+    width: 18px !important;
+    height: 18px !important;
+    opacity: 1 !important;
+}
+
+.keep-shaking-arrow svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Short laptop screens: tighten vertical rhythm */
+@media (max-height: 820px) and (min-width: 601px) {
+    .about-container { padding-top: 78px; }
+    .about-headline { font-size: clamp(2.8rem, 4.8vw, 4.4rem) !important; margin-bottom: 10px !important; }
+    .about-pills { margin-top: 12px; }
+    .about-facts { margin-top: 14px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .about-container { padding-top: 92px !important; }
+    .about-eyebrow { font-size: 0.66rem; padding: 5px 10px; margin-bottom: 10px; }
+    .about-headline { font-size: clamp(2.8rem, 12vw, 3.6rem) !important; margin-bottom: 10px !important; }
+    .about-bio-body { font-size: 1rem !important; line-height: 1.45 !important; }
+    .about-pills { gap: 6px; margin-top: 12px; }
+    .about-pills li { font-size: 0.76rem; padding: 4px 10px; }
+    .about-tagline { font-size: 0.95rem !important; margin-top: 12px !important; }
+    .about-facts { margin-top: 14px; }
+    .about-facts-title { font-size: 1.1rem; border-bottom-width: 5px; }
+    .about-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-facts-grid > div { padding: 7px 6px; border-bottom: 1px solid #111; }
+    .about-facts-grid > div:nth-child(2n) { border-right: 0; }
+    .about-facts-grid > div:nth-child(n+3) { border-bottom: 0; }
+    .about-facts-grid dt { font-size: 1.2rem; }
+    .about-facts-grid dd { font-size: 0.7rem; }
+    .keep-shaking-cta { margin-top: 14px !important; padding: 6px 14px; }
+}

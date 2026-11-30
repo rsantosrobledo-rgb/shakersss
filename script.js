@@ -552,10 +552,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const root = getComputedStyle(document.documentElement);
             const isMobile = window.innerWidth <= 600;
             const boxH = parseInt(root.getPropertyValue('--box-h')) || (isMobile ? 295 : 400);
+            // Only the tops of the boxes peek under About (was boxH-100 / boxH-200)
             if (isMobile) {
-                return Math.round(boxH - 100);
+                return Math.round(boxH - 60);
             }
-            return Math.round(boxH - 200);
+            return Math.round(boxH - 120);
         },
         duration: 0.05,
         ease: 'power2.out',
@@ -566,6 +567,12 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: 0.05,
         ease: 'power2.out',
     }, 0.18);
+
+    // Calmer background while reading About (cereals pass behind the text), back to full at Creators
+    if (heroVideo) {
+        tl.to(heroVideo, { opacity: 0.45, duration: 0.05, ease: 'power1.out' }, 0.15);
+        tl.to(heroVideo, { opacity: 1, duration: 0.06, ease: 'power1.inOut' }, 0.34);
+    }
 
     // Reading Hold for About Us (0.20 - 0.34): 14% static hold
     tl.to({}, { duration: 0.14 }, 0.20);
