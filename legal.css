@@ -1,0 +1,89 @@
+/* SHAKERSSS — Legal pages (aviso legal, privacidad, cookies) */
+:root {
+    --topo: #483C32;
+    --mint: #9AD6AC;
+    --cream: #F6E7C8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--topo);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+}
+
+.legal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px clamp(20px, 5vw, 56px);
+}
+
+.legal-header img { height: 44px; width: auto; display: block; }
+
+.legal-back {
+    color: var(--topo);
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--topo);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.legal-main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px clamp(20px, 5vw, 32px) 64px;
+}
+
+.legal-main h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    margin: 16px 0 8px;
+    letter-spacing: -0.02em;
+}
+
+.legal-updated { opacity: 0.7; margin: 0 0 32px; font-size: 0.9rem; }
+
+.legal-main h2 { font-size: 1.25rem; margin: 36px 0 8px; }
+
+.legal-main a { color: var(--topo); }
+
+.legal-main table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 12px 0; }
+.legal-main th, .legal-main td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(72, 60, 50, 0.2); vertical-align: top; }
+
+/* Data still to be filled in by the company (remove when completed) */
+mark.fill {
+    background: #ffe08a;
+    color: inherit;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.legal-draft-note {
+    background: rgba(230, 57, 70, 0.1);
+    border: 1px solid rgba(230, 57, 70, 0.4);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+}
+
+.legal-footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px clamp(20px, 5vw, 32px) 48px;
+    border-top: 1px solid rgba(72, 60, 50, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 0.9rem;
+}
+
+.legal-footer a { color: var(--topo); }
+
+:focus-visible { outline: 3px solid var(--topo); outline-offset: 3px; }

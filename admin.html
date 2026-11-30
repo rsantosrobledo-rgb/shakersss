@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=perf_v1">
-    <link rel="stylesheet" href="admin.css?v=perf_v1">
+    <link rel="stylesheet" href="styles.css?v=ux_v2">
+    <link rel="stylesheet" href="admin.css?v=ux_v1">
     <link rel="icon" type="image/x-icon" href="shakersss_favicon.ico">
 </head>
 <body class="admin-body">
@@ -81,6 +81,11 @@
                 <span>Casos de Éxito (Boles)</span>
                 <span class="tab-counter" id="cases-count">7</span>
             </button>
+            <button class="nav-tab" data-tab="tab-leads">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Mensajes</span>
+                <span class="tab-counter" id="leads-count">·</span>
+            </button>
             <button class="nav-tab" data-tab="tab-supabase">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                 <span>Supabase & Base de Datos</span>
@@ -142,6 +147,38 @@
                 <div class="cases-admin-grid" id="cases-grid">
                     <!-- Injected dynamically via JS -->
                 </div>
+            </section>
+
+            <!-- ================= TAB: MENSAJES DEL FORMULARIO ================= -->
+            <!-- Protected by Supabase Auth: the admin PIN is not enough to read personal data -->
+            <section class="tab-pane" id="tab-leads">
+                <div class="pane-header">
+                    <div>
+                        <h2 class="pane-title">Mensajes del formulario</h2>
+                        <p class="pane-subtitle">Solicitudes enviadas desde la página de contacto. Para verlas, inicia sesión con tu cuenta de administrador de Supabase.</p>
+                    </div>
+                    <div class="pane-actions" id="leads-actions" hidden>
+                        <select id="leads-filter" class="leads-select" aria-label="Filtrar por estado">
+                            <option value="nuevo">Nuevos</option>
+                            <option value="respondido">Respondidos</option>
+                            <option value="archivado">Archivados</option>
+                            <option value="all">Todos</option>
+                        </select>
+                        <button class="btn-secondary" id="leads-refresh" type="button">Actualizar</button>
+                        <button class="btn-secondary" id="leads-signout" type="button">Cerrar sesión</button>
+                    </div>
+                </div>
+
+                <form class="leads-login" id="leads-login">
+                    <label class="leads-label" for="leads-email">Email de administrador</label>
+                    <input class="leads-input" type="email" id="leads-email" autocomplete="username" required>
+                    <label class="leads-label" for="leads-password">Contraseña</label>
+                    <input class="leads-input" type="password" id="leads-password" autocomplete="current-password" required>
+                    <button class="btn-primary" type="submit" id="leads-login-btn">Entrar</button>
+                    <p class="leads-msg" id="leads-login-msg" role="alert" hidden></p>
+                </form>
+
+                <div class="leads-list" id="leads-list" aria-live="polite" hidden></div>
             </section>
 
             <!-- ================= TAB 3: SUPABASE & AJUSTES ================= -->
@@ -970,5 +1007,6 @@ FOR UPDATE USING (bucket_id = 'shakersss-media');</code></pre>
     <!-- Admin Logic -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="admin.js?v=perf_v2"></script>
+    <script src="admin-leads.js?v=ux_v1"></script>
 </body>
 </html>

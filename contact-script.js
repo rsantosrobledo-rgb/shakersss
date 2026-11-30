@@ -48,17 +48,64 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Form Submission & Feedback ---
+    // --- Form Submission: saved for real in Supabase (table "leads") ---
+    // The public key can only INSERT into "leads"; reading messages requires signing in to the admin.
+    const LEADS_ENDPOINT = 'https://agdijusckodlcjwiogil.supabase.co/rest/v1/leads';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFnZGlqdXNja29kbGNqd2lvZ2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA0MjkzNDIsImV4cCI6MjEwNjAwNTM0Mn0.BfjBKrLUz9pKDMVogEO0hKLE5-MHOnQCGOQvA3K81O0';
+
     const form = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
     const toast = document.getElementById('contact-success-toast');
+    const formError = document.getElementById('form-error');
+    const creatorInput = document.getElementById('selected-creator');
+    const creatorNote = document.getElementById('form-creator-note');
+    const messageInput = document.getElementById('input-message');
+
+    // Coming from a creator's card in the roster (contact.html?creator=Name): keep that context
+    const params = new URLSearchParams(window.location.search);
+    const requestedCreator = (params.get('creator') || '').trim().slice(0, 120);
+    if (requestedCreator && creatorInput) {
+        creatorInput.value = requestedCreator;
+        if (creatorNote) {
+            creatorNote.textContent = `Interés en: ${requestedCreator}`;
+            creatorNote.hidden = false;
+        }
+        if (messageInput && !messageInput.value) {
+            messageInput.value = `Hola, nos interesa trabajar con ${requestedCreator}. `;
+        }
+    }
+
+    function showFormError(msg) {
+        if (!formError) return;
+        formError.textContent = msg;
+        formError.hidden = false;
+    }
 
     if (form && submitBtn) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
+        const originalText = submitBtn.innerHTML;
 
-            // Button loading state
-            const originalText = submitBtn.innerHTML;
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (formError) formError.hidden = true;
+
+            const val = (id) => (document.getElementById(id)?.value || '').trim();
+
+            // Honeypot filled → a bot. Pretend success without sending anything.
+            const isBot = val('input-website') !== '';
+
+            const lead = {
+                profile_type: val('selected-profile') || 'brand',
+                name: val('input-name'),
+                email: val('input-email'),
+                phone: val('input-phone') || null,
+                company: val('input-brand-or-channel') || null,
+                budget: val('input-budget') || null,
+                message: val('input-message'),
+                creator: val('selected-creator') || null,
+                source_page: window.location.pathname + window.location.search,
+            };
+
+            submitBtn.disabled = true;
             submitBtn.innerHTML = `
                 <svg class="spin" style="animation: spin 1s linear infinite; width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
@@ -66,9 +113,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 </svg>
                 <span>Enviando propuesta...</span>
             `;
-            submitBtn.disabled = true;
 
-            setTimeout(() => {
+            try {
+                if (!isBot) {
+                    const res = await fetch(LEADS_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                            'Content-Type': 'application/json',
+                            'Prefer': 'return=minimal',
+                        },
+                        body: JSON.stringify(lead),
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                }
+
                 // Success state
                 submitBtn.innerHTML = `
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 18px; height: 18px;">
@@ -78,23 +138,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
                 submitBtn.style.background = '#4ade80';
 
-                // Show toast
                 if (toast) {
                     toast.classList.add('is-visible');
-                    setTimeout(() => {
-                        toast.classList.remove('is-visible');
-                    }, 5000);
+                    setTimeout(() => toast.classList.remove('is-visible'), 5000);
                 }
 
-                // Reset form after short delay
                 setTimeout(() => {
                     form.reset();
+                    if (creatorInput) creatorInput.value = requestedCreator;
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = originalText;
                     submitBtn.style.background = '';
                 }, 4000);
-
-            }, 1200);
+            } catch (err) {
+                console.error('[Contact] Error enviando el formulario:', err);
+                // Keep everything the person wrote, and give them a way out
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                showFormError('No hemos podido enviar tu mensaje. Inténtalo de nuevo en un momento o escríbenos a cereal@shakersss.com.');
+            }
         });
     }
 

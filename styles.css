@@ -2807,3 +2807,46 @@ body.nav-drawer-open {
         width: 100% !important;
     }
 }
+/* ============================================
+   ACCESSIBILITY (UX pass)
+   ============================================ */
+
+/* Visible keyboard focus everywhere (mouse clicks don't show it) */
+:focus-visible {
+    outline: 3px solid #9AD6AC;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+.footer-section :focus-visible,
+.menu-btn.is-on-dark:focus-visible {
+    outline-color: #F6E7C8;
+}
+
+/* Comfortable tap target for the menu button (min 44×44) */
+.menu-btn {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Respect "reduce motion" in the operating system */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .marquee-track {
+        animation: none !important;
+    }
+}
+
+/* Drawer becomes visible instantly when opening (so keyboard focus can move into it);
+   it still slides in with the transform transition. */
+.nav-drawer.is-open {
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.45s ease, visibility 0s;
+}

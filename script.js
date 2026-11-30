@@ -8,12 +8,12 @@ if ('scrollRestoration' in history) {
 }
 window.scrollTo(0, 0);
 
-window.addEventListener('beforeunload', () => {
-    window.scrollTo(0, 0);
-});
-window.addEventListener('pageshow', () => {
-    window.scrollTo(0, 0);
-});
+// A fresh visit always starts at the hero. Coming back with the browser's "back" button
+// restores the section the visitor left (see "Restore position on back" below), so we no longer
+// force the top on beforeunload/pageshow (that also broke the back/forward cache).
+const HOME_PROGRESS_KEY = 'shakersss_home_progress';
+const navEntry = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+const isBackForward = !!navEntry && navEntry.type === 'back_forward';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -24,8 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo(0, 0);
 
     // --- Initialize Lenis Smooth Scroll ---
+    // Respect the system setting "reduce motion": native scrolling, no shake, no typewriter
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let lenis = null;
-    if (typeof Lenis !== 'undefined') {
+    if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
         const isMobile = window.innerWidth <= 600;
         lenis = new Lenis({
             duration: isMobile ? 1.0 : 1.2,
@@ -97,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const part1 = "we sell creators, ";
         const part2 = "not cereals";
         let isDone = false;
+        if (prefersReducedMotion) return; // keep the full headline from the HTML
 
         headline.setAttribute('aria-label', 'we sell creators, not cereals');
         headline.innerHTML = '<span class="tw-part1"></span><span class="highlight tw-part2"></span>';
@@ -150,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let isShaking = false;
 
     function triggerScreenShake() {
-        if (isShaking) return;
+        if (isShaking || prefersReducedMotion) return;
         const isMobile = window.innerWidth <= 600;
         // Don't shake pinned container on mobile during scroll gestures to prevent stutter/tirones
         if (isMobile && !window._isNavigating) return;
@@ -193,11 +197,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const keepShakingBtn = document.getElementById('keep-shaking-cta');
     if (keepShakingBtn) {
         keepShakingBtn.style.cursor = 'pointer';
-        keepShakingBtn.addEventListener('click', (e) => {
+        keepShakingBtn.setAttribute('role', 'button');
+        keepShakingBtn.setAttribute('tabindex', '0');
+        keepShakingBtn.setAttribute('aria-label', 'Keep shaking: ir a nuestros creadores');
+        const goCreators = (e) => {
             e.preventDefault();
             if (typeof window.navigateToCreators === 'function') {
                 window.navigateToCreators();
             }
+        };
+        keepShakingBtn.addEventListener('click', goCreators);
+        keepShakingBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') goCreators(e);
         });
     }
 
@@ -254,6 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.querySelectorAll('.roster-arrow').forEach(a => {
             a.style.pointerEvents = 'auto';
+            a.tabIndex = 0;
         });
         updateArrowState();
     }
@@ -263,6 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.to('.roster-arrow', { opacity: 0, duration: 0.2 });
         document.querySelectorAll('.roster-arrow').forEach(a => {
             a.style.pointerEvents = 'none';
+            a.tabIndex = -1;
         });
     }
 
@@ -382,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (rosterWrapper) gsap.set(rosterWrapper, { y: 500 });
     if (rosterHeadline) gsap.set(rosterHeadline, { opacity: 0 });
     gsap.set('.roster-arrow', { opacity: 0, pointerEvents: 'none' });
+    document.querySelectorAll('.roster-arrow').forEach(a => { a.tabIndex = -1; });
 
     // ==========================================
     // MASTER SCROLL-DRIVEN TIMELINE
@@ -396,11 +410,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Creators Browsing Hold (arrows active)
     // 7. Topo curtain to Contact
     // ==========================================
+    // Sections of the pinned home; only the active one is interactive (see onUpdate)
+    const sectionEls = ['hero', 'about-us', 'creators', 'contact'].map(id => document.getElementById(id));
+    let lastActiveSection = null;
+    sectionEls.forEach((el, i) => { if (el) el.inert = i !== 0; });
+
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: '#main-experience',
             start: 'top top',
-            end: () => window.innerWidth <= 600 ? '+=560%' : '+=660%',
+            // Runway shortened (was 560% / 660%): fewer wheel turns / swipes to reach creators and contact
+            end: () => window.innerWidth <= 600 ? '+=380%' : '+=420%',
             pin: true,
             scrub: 0.8,
             anticipatePin: 1,
@@ -442,32 +462,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // 5. Section pointer-events gating
-                const heroEl = document.getElementById('hero');
-                const aboutEl = document.getElementById('about-us');
-                const creatorsEl = document.getElementById('creators');
-                const contactEl = document.getElementById('contact');
-
-                if (self.progress < 0.14) {
-                    if (heroEl) heroEl.style.pointerEvents = 'auto';
-                    if (aboutEl) aboutEl.style.pointerEvents = 'none';
-                    if (creatorsEl) creatorsEl.style.pointerEvents = 'none';
-                    if (contactEl) contactEl.style.pointerEvents = 'none';
-                } else if (self.progress >= 0.14 && self.progress < 0.35) {
-                    if (heroEl) heroEl.style.pointerEvents = 'none';
-                    if (aboutEl) aboutEl.style.pointerEvents = 'auto';
-                    if (creatorsEl) creatorsEl.style.pointerEvents = 'none';
-                    if (contactEl) contactEl.style.pointerEvents = 'none';
-                } else if (self.progress >= 0.35 && self.progress < 0.78) {
-                    if (heroEl) heroEl.style.pointerEvents = 'none';
-                    if (aboutEl) aboutEl.style.pointerEvents = 'none';
-                    if (creatorsEl) creatorsEl.style.pointerEvents = 'auto';
-                    if (contactEl) contactEl.style.pointerEvents = 'none';
-                } else {
-                    if (heroEl) heroEl.style.pointerEvents = 'none';
-                    if (aboutEl) aboutEl.style.pointerEvents = 'none';
-                    if (creatorsEl) creatorsEl.style.pointerEvents = 'none';
-                    if (contactEl) contactEl.style.pointerEvents = 'auto';
+                // 5. Section gating: only the visible section receives clicks AND keyboard focus
+                //    (inert removes hidden sections from Tab order and screen readers)
+                const activeId = self.progress < 0.14 ? 'hero'
+                    : self.progress < 0.35 ? 'about-us'
+                    : self.progress < 0.78 ? 'creators'
+                    : 'contact';
+                if (activeId !== lastActiveSection) {
+                    lastActiveSection = activeId;
+                    sectionEls.forEach((el) => {
+                        if (!el) return;
+                        const on = el.id === activeId;
+                        el.style.pointerEvents = on ? 'auto' : 'none';
+                        el.inert = !on;
+                    });
                 }
 
                 // 5b. Hamburger color: yellow/cream on dark contact section
@@ -776,6 +784,38 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lenis) lenis.scrollTo(target, { duration: 1.2, onComplete: () => { window._isNavigating = false; } });
         else { window.scrollTo({ top: target, behavior: 'smooth' }); setTimeout(() => { window._isNavigating = false; }, 1500); }
     };
+
+    // --- Restore position on back ---
+    // Remember where the visitor was when leaving the home (to the roster, contact, a social link…)
+    window.addEventListener('pagehide', () => {
+        if (tl && tl.scrollTrigger) {
+            try { sessionStorage.setItem(HOME_PROGRESS_KEY, String(tl.scrollTrigger.progress)); } catch (e) {}
+        }
+    });
+
+    const savedProgress = parseFloat(sessionStorage.getItem(HOME_PROGRESS_KEY) || '');
+    const hasHashTarget = /^#(about-us|creators|contact)$/.test(window.location.hash) || /section=/.test(window.location.search);
+    if (isBackForward && !hasHashTarget && savedProgress > 0.02) {
+        // Coming back: jump straight to the same spot, without replaying the intro
+        hasShakenOnScroll = true;
+        // ScrollTrigger refreshes (and resets the scroll) after 'load', so jump after that,
+        // and check once more in case a late refresh moved it back.
+        const jump = () => {
+            const st = tl.scrollTrigger;
+            const target = st.start + (st.end - st.start) * Math.min(savedProgress, 1);
+            if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+            else window.scrollTo(0, target);
+            ScrollTrigger.update();
+        };
+        const restore = () => {
+            setTimeout(jump, 150);
+            setTimeout(() => {
+                if (Math.abs(tl.scrollTrigger.progress - savedProgress) > 0.02) jump();
+            }, 600);
+        };
+        if (document.readyState === 'complete') restore();
+        else window.addEventListener('load', restore, { once: true });
+    }
 
     if (window.location.hash === '#about-us' || window.location.search.includes('section=about')) {
         setTimeout(window.navigateToAboutUs, 400);

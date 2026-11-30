@@ -558,3 +558,39 @@
         border-radius: 18px;
     }
 }
+
+/* ---------- Form: anti-spam, creator context & errors ---------- */
+.form-honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-creator-note {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(154, 214, 172, 0.14);
+    border: 1px solid rgba(154, 214, 172, 0.45);
+    color: #9AD6AC;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.form-error {
+    margin: 4px 0 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(230, 57, 70, 0.14);
+    border: 1px solid rgba(230, 57, 70, 0.5);
+    color: #ffb3b9;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.form-checkbox-label a {
+    color: inherit;
+    text-decoration: underline;
+}
