@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.set('#transition-curtain-topo', { y: '100%', visibility: 'hidden' });
     gsap.set('#hero', { opacity: 1, zIndex: 10 });
     gsap.set('#about-us', { opacity: 0, zIndex: 20 });
-    gsap.set('#creators', { opacity: 0, zIndex: 19 }); // Behind about-us, visible together
+    gsap.set('#creators', { opacity: 0, zIndex: 21 }); // In front of about-us: the boxes cover the bottom of the Talent Facts label
     gsap.set('#contact', { opacity: 0, zIndex: 5, pointerEvents: 'none' });
     gsap.set('#contact .footer-container', { y: 70, opacity: 0 });
 
@@ -532,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Behind curtain at 0.12: Show About Us AND Creators at the same time
     tl.to('#hero', { opacity: 0, duration: 0.01 }, 0.12);
     tl.to('#about-us', { opacity: 1, zIndex: 20, duration: 0.01 }, 0.12);
-    tl.to('#creators', { opacity: 1, zIndex: 19, duration: 0.01 }, 0.12);
+    tl.to('#creators', { opacity: 1, zIndex: 21, duration: 0.01 }, 0.12);
 
     tl.to('#transition-curtain', {
         y: '-100%', duration: 0.05, ease: 'power1.inOut',
@@ -552,11 +552,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const root = getComputedStyle(document.documentElement);
             const isMobile = window.innerWidth <= 600;
             const boxH = parseInt(root.getPropertyValue('--box-h')) || (isMobile ? 295 : 400);
-            // Only the tops of the boxes peek under About (was boxH-100 / boxH-200)
+            // Under About the boxes fill roughly the bottom third of the screen (desktop design);
+            // on mobile only their tops peek
             if (isMobile) {
                 return Math.round(boxH - 60);
             }
-            return Math.round(boxH - 120);
+            return Math.max(0, Math.round(boxH - window.innerHeight * 0.30));
         },
         duration: 0.05,
         ease: 'power2.out',
