@@ -3069,3 +3069,108 @@ body.nav-drawer-open {
     .about-facts-grid dd { font-size: 0.7rem; }
     .keep-shaking-cta { margin-top: 14px !important; padding: 6px 14px; }
 }
+
+/* ============================================
+   ABOUT USSS — two-column variant (desktop ≥ 900px)
+   Left: headline, original text, services, tagline (left-aligned)
+   Right: "Talent Facts" as a vertical nutrition label
+   Tablet/mobile keep the centered stacked layout above.
+   ============================================ */
+@media (min-width: 900px) {
+    .about-header {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        column-gap: clamp(32px, 5vw, 80px);
+        align-items: center;
+        text-align: left !important;
+        max-width: 1180px !important;
+    }
+
+    .about-headline {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: end;
+        text-align: left !important;
+        margin-bottom: 14px !important;
+    }
+
+    .about-bio-wrap {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: start;
+        align-items: flex-start !important;
+        max-width: none !important;
+    }
+
+    .about-bio-body {
+        text-align: left !important;
+        text-wrap: pretty;
+        max-width: 56ch;
+        margin: 0 !important;
+    }
+
+    .about-pills {
+        justify-content: flex-start;
+    }
+
+    /* Right column: vertical label, slightly tilted like a box on the shelf */
+    .about-facts {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        width: 100%;
+        max-width: 380px;
+        justify-self: end;
+        margin: 0;
+        transform: rotate(1.5deg);
+    }
+
+    .about-facts-title {
+        font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+        border-bottom-width: 8px;
+    }
+
+    .about-facts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-facts-grid > div {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        text-align: left;
+        padding: 9px 12px;
+        border-right: 0;
+        border-bottom: 1px solid #111;
+    }
+
+    .about-facts-grid > div:first-child {
+        border-bottom-width: 4px;
+    }
+
+    .about-facts-grid > div:last-child {
+        border-bottom: 0;
+    }
+
+    .about-facts-grid dt {
+        font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+        white-space: nowrap;
+    }
+
+    .about-facts-grid dd {
+        margin: 0;
+        font-size: 0.86rem;
+    }
+}
+
+/* Two-column: the block is shorter, so sit it lower (centered between header and boxes) */
+@media (min-width: 900px) {
+    .about-container {
+        padding-top: clamp(110px, 17vh, 170px) !important;
+    }
+    .keep-shaking-cta {
+        margin-top: clamp(24px, 4vh, 40px) !important;
+    }
+}
