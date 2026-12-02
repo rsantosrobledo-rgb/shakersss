@@ -2969,19 +2969,13 @@ body.nav-drawer-open {
     flex-direction: row !important;
     gap: 6px !important;
     margin-top: clamp(18px, 3vh, 28px) !important;
-    padding: 8px 18px;
-    border: 2px solid var(--color-topo, #483C32);
-    border-radius: 999px;
-    transition: background 0.2s ease, color 0.2s ease;
+    padding: 10px 14px; /* plain text, no pill; padding keeps a comfortable tap area */
 }
 
-.keep-shaking-cta:hover {
-    background: var(--color-topo, #483C32);
-}
-
-.keep-shaking-cta:hover .keep-shaking-text,
-.keep-shaking-cta:hover .keep-shaking-arrow {
-    color: #F6E7C8 !important;
+.keep-shaking-cta:hover .keep-shaking-text {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
 }
 
 .keep-shaking-text {
@@ -3018,7 +3012,7 @@ body.nav-drawer-open {
     .about-pills { gap: 6px; margin-top: 12px; }
     .about-pills li { font-size: 0.76rem; padding: 4px 10px; }
     .about-tagline { font-size: 0.95rem !important; margin-top: 12px !important; }
-    .keep-shaking-cta { margin-top: 14px !important; padding: 6px 14px; }
+    .keep-shaking-cta { margin-top: 10px !important; }
 }
 
 /* ============================================
@@ -3072,24 +3066,28 @@ body.nav-drawer-open {
     white-space: nowrap;
 }
 
-/* Same line everywhere: no service pills or tagline. "Keep shaking" only on mobile (helps to advance by touch) */
+/* Same line everywhere: no service pills or tagline. "Keep shaking" on every screen size */
 .about-pills,
 .about-tagline {
     display: none !important;
 }
 @media (min-width: 601px) {
-    .keep-shaking-cta {
-        display: none !important;
-    }
+    .keep-shaking-text { font-size: clamp(0.95rem, 1.25vw, 1.2rem) !important; }
 }
 
-/* Mobile: facts stacked in two lines, no dashes at line starts */
+/* Mobile: pills in two rows of two, each pairing a short one with a long one
+   (born + talent / hubs + views). The em max-width stops a third pill from joining a row. */
 @media (max-width: 600px) {
     .about-facts-line {
         margin-top: 14px;
-        font-size: 0.74rem;
+        font-size: min(0.74rem, 3.1vw);
         gap: 7px;
+        max-width: 29em;
+        margin-left: auto;
+        margin-right: auto;
     }
+    .about-facts-line li:nth-child(2),
+    .about-facts-line li:nth-child(4) { order: 1; }
 }
 
 /* Short phones: tighter header, so pills and CTA never touch the boxes */
@@ -3097,6 +3095,6 @@ body.nav-drawer-open {
     .about-container { padding-top: 72px !important; }
     .about-headline { font-size: 2.6rem !important; margin-bottom: 6px !important; }
     .about-bio-body { font-size: 0.92rem !important; line-height: 1.28 !important; }
-    .about-facts-line { margin-top: 10px; font-size: 0.68rem; gap: 5px; }
+    .about-facts-line { margin-top: 10px; font-size: min(0.72rem, 3.1vw); gap: 6px; }
     .keep-shaking-cta { margin-top: 10px !important; }
 }
