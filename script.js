@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         gsap.to('.roster-arrow', {
-            opacity: 1, duration: 0.4, stagger: 0.08,
+            opacity: 1, duration: 0.4, stagger: 0.08, overwrite: true,
         });
         document.querySelectorAll('.roster-arrow').forEach(a => {
             a.style.pointerEvents = 'auto';
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function hideArrows() {
         arrowsVisible = false;
-        gsap.to('.roster-arrow', { opacity: 0, duration: 0.2 });
+        gsap.to('.roster-arrow', { opacity: 0, duration: 0.2, overwrite: true }); // cancels a pending fade-in
         document.querySelectorAll('.roster-arrow').forEach(a => {
             a.style.pointerEvents = 'none';
             a.tabIndex = -1;
@@ -552,11 +552,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const root = getComputedStyle(document.documentElement);
             const isMobile = window.innerWidth <= 600;
             const boxH = parseInt(root.getPropertyValue('--box-h')) || (isMobile ? 295 : 400);
-            // Under About the boxes fill the bottom of the screen (~38% desktop, ~30% mobile)
+            // Under About the boxes peek in at the bottom of the screen (~26% desktop, ~21% mobile)
             if (isMobile) {
-                return Math.max(0, Math.round(boxH - window.innerHeight * 0.30));
+                return Math.max(0, Math.round(boxH - window.innerHeight * 0.21));
             }
-            return Math.max(0, Math.round(boxH - window.innerHeight * 0.38));
+            return Math.max(0, Math.round(boxH - window.innerHeight * 0.26));
         },
         duration: 0.05,
         ease: 'power2.out',
